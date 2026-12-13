@@ -4,7 +4,11 @@ Backbar provides templates and tools for building and running small web applicat
 
 ## Build an application
 
-Start with [Gas](https://github.com/uppertoe/vps-app-template) for a web app or [Block](https://github.com/uppertoe/vps-static-site-template) for a static site. [Circuit](https://github.com/uppertoe/vps-app-kit) provides shared application code.
+Start with Gas for a web app or Block for a static site. Circuit provides shared application code.
+
+## Develop with Backbar
+
+Start with the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for apps, sites, design systems and platform development. Install [Induction](https://github.com/backbar-dev/cli) to run `backbar guide` inside your checkout.
 
 ## Explore the projects
 
