@@ -1,0 +1,39 @@
+name: CI
+
+# The engineering loop: every pull request runs "checks", which main
+# requires, and merges itself when they pass. This repository is prose, so
+# the check is that every relative link in its Markdown resolves.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every relative link in the Markdown resolves
+        shell: python3 {0}
+        run: |
+          import pathlib, re, sys
+          bad = []
+          for md in pathlib.Path(".").rglob("*.md"):
+              if ".git" in md.parts:
+                  continue
+              text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+              for target in re.findall(r"\]\(([^)\s]+)", text):
+                  if re.match(r"[a-z][a-z0-9+.-]*:|#|/", target, re.I):
+                      continue
+                  path = (md.parent / target.split("#")[0]).resolve()
+                  if not path.exists():
+                      bad.append(f"{md}: {target}")
+          print("\n".join(bad) or "Every relative link resolves.")
+          sys.exit(1 if bad else 0)
