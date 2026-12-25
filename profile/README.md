@@ -1,16 +1,27 @@
 # Backbar
 
-Backbar provides templates and tools for building and running small web applications.
+Backbar helps small organisations build web apps and run them on their own server.
 
-## Build an application
+## Where to start
 
-Start with [Gas](https://github.com/backbar-dev/gas) for a web app or [Block](https://github.com/backbar-dev/block) for a static site. [Circuit](https://github.com/backbar-dev/circuit) provides shared application code.
-
-## Explore the projects
-
-| Area | Repositories |
+| What you want to do | Where to begin |
 | --- | --- |
-| Demos | [Bookings](https://github.com/backbar-dev/bookings) and [South Bay](https://github.com/backbar-dev/southbay-site) |
-| Engineering | [Theatre List](https://github.com/backbar-dev/theatre-list) and [Build Journal](https://github.com/backbar-dev/build-journal) |
-| Operations | [Monitor](https://github.com/backbar-dev/monitor), [Monitor Collector](https://github.com/backbar-dev/monitor-collector) and [Uptime](https://github.com/backbar-dev/uptime) |
-| Website | [Backbar website](https://github.com/backbar-dev/website) |
+| Build a web app | Start with [Gas](https://github.com/backbar-dev/gas). It gives you a working Go app with SQLite, htmx and Alpine. |
+| Publish a handbook or website | Use [Block](https://github.com/backbar-dev/block) to turn Markdown pages into a static site. |
+| Use an app written in another language | Describe its needs in [`backbar.yaml`](https://github.com/backbar-dev/machine/blob/main/spec/backbar-yaml/v1/README.md) and [check the file locally](https://github.com/backbar-dev/cli/blob/main/README.md#check-an-app-declaration-offline). |
+| Run a third-party container | Follow the [existing image guide](https://github.com/backbar-dev/machine/blob/main/docs/adding-an-existing-image.md) to identify what the app needs to store. |
+| Set up a server | [Theatre’s setup guide](https://github.com/backbar-dev/theatre/blob/main/SETTING-UP.md) covers a new order or a fresh Ubuntu server you already rent. |
+
+The [engineering handbook](https://github.com/backbar-dev/engineering) explains how to work on each project. You can also [build the Induction CLI](https://github.com/backbar-dev/cli/blob/main/README.md#getting-started) and run `backbar guide` in your project folder.
+
+## Explore an example
+
+[South Bay Sailing Club](https://github.com/backbar-dev/southbay-site) is a fictional club with a website built from Block. Its [Requests app](https://github.com/backbar-dev/requests) lets members report a problem and follow the conversation. [Bookings](https://github.com/backbar-dev/bookings) is still in development. There is no booking service to try yet.
+
+## How the projects fit together
+
+- [Label](https://github.com/backbar-dev/label) supplies page templates and styles. [Circuit](https://github.com/backbar-dev/circuit) provides the Go code shared by Gas apps.
+- [Machine](https://github.com/backbar-dev/machine) sets up and maintains the server. [Interlock](https://github.com/backbar-dev/interlock) handles sign-in and access.
+- [Monitor](https://github.com/backbar-dev/monitor) displays readings from the [collector](https://github.com/backbar-dev/monitor-collector). [Uptime](https://github.com/backbar-dev/uptime) checks public pages from outside the server.
+
+You can also browse the [Build Journal](https://github.com/backbar-dev/build-journal), the [Backbar website](https://github.com/backbar-dev/website) and the [Theatre List prototype](https://github.com/backbar-dev/theatre-list).
